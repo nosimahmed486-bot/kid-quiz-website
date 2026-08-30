@@ -1,0 +1,165 @@
+/* client/src/App.css - CLEAN KID FRIENDLY VERSION */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+.App {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 30%, #e8eaf6 60%, #e0f7fa 100%);
+  font-family: 'Comic Neue', 'Segoe UI', cursive, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 20px;
+}
+
+/* Floating background decorations */
+.App::before {
+  content: '⭐ 🌈 🎈 🎨 🦄 🌟 🎪 🧸';
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  font-size: 30px;
+  letter-spacing: 30px;
+  opacity: 0.08;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: floatBubbles 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatBubbles {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.App-header {
+  text-align: center;
+  padding: 20px 20px 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.App-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease-in-out infinite;
+  text-shadow: none;
+  letter-spacing: 2px;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #6c5ce7;
+  margin-top: 4px;
+  font-weight: 700;
+  -webkit-text-fill-color: #6c5ce7;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Sound Toggle Button - FIXED POSITION */
+.sound-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid #6c5ce7;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.sound-toggle:hover {
+  transform: scale(1.1) rotate(-10deg);
+  box-shadow: 0 12px 35px rgba(108, 92, 231, 0.5);
+  background: white;
+}
+
+.sound-toggle:active {
+  transform: scale(0.9);
+}
+
+/* Floating emojis */
+.floating-emoji {
+  position: fixed;
+  font-size: 35px;
+  animation: floatUp 10s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.floating-emoji:nth-child(1) { left: 5%; animation-delay: 0s; }
+.floating-emoji:nth-child(2) { left: 15%; animation-delay: 1s; }
+.floating-emoji:nth-child(3) { left: 25%; animation-delay: 2s; }
+.floating-emoji:nth-child(4) { left: 35%; animation-delay: 0.5s; }
+.floating-emoji:nth-child(5) { left: 45%; animation-delay: 1.5s; }
+.floating-emoji:nth-child(6) { left: 55%; animation-delay: 2.5s; }
+.floating-emoji:nth-child(7) { left: 65%; animation-delay: 0.8s; }
+.floating-emoji:nth-child(8) { left: 75%; animation-delay: 1.8s; }
+.floating-emoji:nth-child(9) { left: 85%; animation-delay: 2.8s; }
+.floating-emoji:nth-child(10) { left: 95%; animation-delay: 1.2s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0.15; }
+  50% { opacity: 0.3; }
+  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+.App-main {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .App-header h1 {
+    font-size: 30px;
+  }
+  
+  .subtitle {
+    font-size: 16px;
+  }
+  
+  .sound-toggle {
+    top: 10px;
+    right: 10px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+  
+  .floating-emoji {
+    font-size: 25px;
+  }
+}
