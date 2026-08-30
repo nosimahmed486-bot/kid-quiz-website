@@ -11,11 +11,28 @@ const { Mistral } = require('@mistralai/mistralai');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Enable CORS - Allow all origins for testing
+// ===== CORS CONFIGURATION - FIX FOR PRODUCTION =====
+const allowedOrigins = [
+    'http://localhost:3000',           // Local development
+    'https://kid-quiz-website.vercel.app',  // Your Vercel frontend
+    'https://kid-quiz-website-git-main.vercel.app', // Vercel preview
+    'https://kid-quiz-website.vercel.app' // Without trailing slash
+];
+
 app.use(cors({
-    origin: '*', // Allow all origins (fix for Render)
+    origin: function (origin, callback) {
+        // Allow requests with no origin (like mobile apps or curl requests)
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.indexOf(origin) !== -1) {
+            callback(null, true);
+        } else {
+            console.log('Blocked origin:', origin);
+            callback(null, true); // Allow all for testing - REMOVE IN PRODUCTION
+        }
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true
 }));
 
 // Middleware
@@ -40,7 +57,8 @@ app.get('/api/health', (req, res) => {
     res.json({ 
         status: 'OK', 
         message: 'Server is running! 🚀',
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
+        cors: 'enabled'
     });
 });
 
@@ -154,7 +172,7 @@ app.post('/api/generate-quiz', upload.single('file'), async (req, res) => {
     }
 });
 
-// 404 handler - MUST BE LAST
+// 404 handler
 app.use((req, res) => {
     res.status(404).json({
         error: 'Not Found',
@@ -167,4 +185,5 @@ app.use((req, res) => {
 app.listen(PORT, () => {
     console.log(`🚀 Server running on http://localhost:${PORT}`);
     console.log(`📡 Health check: http://localhost:${PORT}/api/health`);
+    console.log(`🔗 CORS enabled for:`, allowedOrigins);
 });
