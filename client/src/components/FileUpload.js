@@ -21,7 +21,8 @@ const FileUpload = ({ onQuizGenerated, isLoading, setIsLoading }) => {
     setIsLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/generate-quiz', formData, {
+      // ✅ UPDATED: Use Render backend URL instead of localhost
+      const response = await axios.post('https://kid-quiz-website.onrender.com/api/generate-quiz', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
